@@ -1,0 +1,85 @@
+
+# ============================================================
+# VisionScan AI — Requirements File
+# Project: Object Detection System using CNN Pipeline
+# Author: Shreya Mishra
+# ============================================================
+
+# ────────────────────────────────────────────────────────────
+# CORE DEEP LEARNING FRAMEWORK
+# Problem faced: TensorFlow version compatibility is critical.
+# TF 2.10.0 is the last version with native Windows GPU support.
+# Using a higher version on Windows may cause CUDA errors.
+# If you are on Linux/Mac, you can use tf >= 2.12.0 as well.
+# ────────────────────────────────────────────────────────────
+tensorflow
+keras
+
+# ────────────────────────────────────────────────────────────
+# COMPUTER VISION
+# Problem faced: opencv-python and opencv-python-headless
+# conflict with each other. We use opencv-python for local
+# machine since we need GUI/webcam support.
+# Never install both — it causes import errors.
+# ────────────────────────────────────────────────────────────
+opencv-python
+
+# ────────────────────────────────────────────────────────────
+# STREAMLIT — FRONTEND UI FRAMEWORK
+# Problem faced: Streamlit versions below 1.28 do not support
+# st.components.v1.html() properly for custom animations.
+# Always use >= 1.28.0 for this project.
+# ────────────────────────────────────────────────────────────
+streamlit
+
+# ────────────────────────────────────────────────────────────
+# LOTTIE ANIMATIONS
+# Used to render JSON-based animations inside Streamlit UI.
+# Problem faced: streamlit-lottie only works with requests lib.
+# Make sure requests is also installed (listed below).
+# ────────────────────────────────────────────────────────────
+streamlit-lottie
+
+# ────────────────────────────────────────────────────────────
+# DATA HANDLING & NUMERICAL COMPUTING
+# Problem faced: NumPy 1.24+ removed some deprecated aliases
+# (like np.bool, np.int) that older TensorFlow versions use.
+# So we pin numpy to 1.23.5 to avoid compatibility errors.
+# ────────────────────────────────────────────────────────────
+numpy
+pandas
+
+# ────────────────────────────────────────────────────────────
+# IMAGE PROCESSING
+# Pillow is used for image format conversion (JPEG, PNG, etc.)
+# Problem faced: Pillow 10.x changed Image.ANTIALIAS to
+# Image.LANCZOS — using older code with Pillow 10 causes errors.
+# We use 9.5.0 to stay safe with TensorFlow image utilities.
+# ────────────────────────────────────────────────────────────
+Pillow
+
+# ────────────────────────────────────────────────────────────
+# VISUALIZATION LIBRARIES
+# Matplotlib — for static charts and image display
+# Plotly — for interactive bar charts inside Streamlit
+# Problem faced: Plotly requires the 'kaleido' package only
+# if you want to export charts as images. We skip it here
+# since we are rendering charts interactively in the browser.
+# ────────────────────────────────────────────────────────────
+matplotlib
+plotly
+
+# ────────────────────────────────────────────────────────────
+# HTTP REQUESTS
+# Used by streamlit-lottie to fetch animation JSON from URLs.
+# Also useful for downloading test images during demo.
+# ────────────────────────────────────────────────────────────
+requests
+
+# ────────────────────────────────────────────────────────────
+# UTILITY
+# tqdm   — progress bars during any batch processing
+# scipy  — used internally by some TF/Keras operations
+# ────────────────────────────────────────────────────────────
+tqdm
+scipy
